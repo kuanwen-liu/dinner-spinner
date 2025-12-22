@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { DinnerOption } from './types';
 import { OptionList } from './components/OptionList';
 import { DinnerWheel } from './components/DinnerWheel';
+import { ResultModal } from './components/ResultModal';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { STORAGE_KEYS, validateOptionsArray } from './utils/storage';
 import './App.css';
@@ -19,15 +20,31 @@ function App() {
   // Track wheel spinning state to disable OptionList during spin
   const [isSpinning, setIsSpinning] = useState(false);
 
-  // Handle spin complete
+  // Modal state management (T061)
+  const [showResult, setShowResult] = useState(false);
+  const [selectedOption, setSelectedOption] = useState<DinnerOption | null>(null);
+
+  // Handle spin complete (T061)
   const handleSpinComplete = (winner: DinnerOption) => {
     setIsSpinning(false);
-    console.log('Winner selected:', winner.name);
+    setSelectedOption(winner);
+    setShowResult(true);
   };
 
   // Handle spin start
   const handleSpinStart = () => {
     setIsSpinning(true);
+  };
+
+  // Close modal handler (T062)
+  const handleCloseModal = () => {
+    setShowResult(false);
+  };
+
+  // Spin again handler (T063)
+  const handleSpinAgain = () => {
+    setShowResult(false);
+    // User can click the spin button again for another spin
   };
 
   return (
@@ -64,6 +81,14 @@ function App() {
             />
           </div>
         </main>
+
+        {/* Result Modal (T059) */}
+        <ResultModal
+          isOpen={showResult}
+          selectedOption={selectedOption}
+          onClose={handleCloseModal}
+          onSpinAgain={handleSpinAgain}
+        />
       </div>
     </div>
   );
