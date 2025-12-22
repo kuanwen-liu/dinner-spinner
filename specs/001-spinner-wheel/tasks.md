@@ -71,20 +71,20 @@ description: "Task list for Dinner Spinner Wheel implementation"
 
 ### Implementation for User Story 1
 
-- [ ] T021 [P] [US1] Create OptionList component skeleton in src/components/OptionList.tsx (import React, define props interface, export component)
-- [ ] T022 [P] [US1] Create DinnerOption type exports in src/types/index.ts (export DinnerOption, ValidationResult)
-- [ ] T023 [US1] Implement state management in OptionList component (useState for input value, options array via useLocalStorage hook)
-- [ ] T024 [US1] Implement add option handler in OptionList component (validate name, check duplicates, generate ID and timestamp, update state, clear input)
-- [ ] T025 [US1] Implement delete option handler in OptionList component (filter by ID, update state)
-- [ ] T026 [US1] Implement input field UI in OptionList component (text input with Tailwind styling, rounded-lg border, vibrant focus colors)
-- [ ] T027 [US1] Implement add button UI in OptionList component (submit button with rounded-lg, vibrant background, hover state, disabled when input empty)
-- [ ] T028 [US1] Implement options list UI in OptionList component (map over options array, display each option with name and delete button)
-- [ ] T029 [US1] Implement delete button UI in OptionList component (small rounded button with hover effect, confirm deletion)
-- [ ] T030 [US1] Implement validation error display in OptionList component (show error messages for empty, duplicate, or invalid input)
-- [ ] T031 [US1] Implement empty state UI in OptionList component (friendly message when no options exist, prompt to add first option)
-- [ ] T032 [US1] Add form submission handler in OptionList component (handle Enter key press to add option)
-- [ ] T033 [US1] Integrate OptionList component into App.tsx (import, render with props, manage options state at app level)
-- [ ] T034 [US1] Apply Tailwind vibrant & playful styling to OptionList (bright colors, rounded corners, smooth transitions for add/delete)
+- [x] T021 [P] [US1] Create OptionList component skeleton in src/components/OptionList.tsx (import React, define props interface, export component)
+- [x] T022 [P] [US1] Create DinnerOption type exports in src/types/index.ts (export DinnerOption, ValidationResult)
+- [x] T023 [US1] Implement state management in OptionList component (useState for input value, options array via useLocalStorage hook)
+- [x] T024 [US1] Implement add option handler in OptionList component (validate name, check duplicates, generate ID and timestamp, update state, clear input)
+- [x] T025 [US1] Implement delete option handler in OptionList component (filter by ID, update state)
+- [x] T026 [US1] Implement input field UI in OptionList component (text input with Tailwind styling, rounded-lg border, vibrant focus colors)
+- [x] T027 [US1] Implement add button UI in OptionList component (submit button with rounded-lg, vibrant background, hover state, disabled when input empty)
+- [x] T028 [US1] Implement options list UI in OptionList component (map over options array, display each option with name and delete button)
+- [x] T029 [US1] Implement delete button UI in OptionList component (small rounded button with hover effect, confirm deletion)
+- [x] T030 [US1] Implement validation error display in OptionList component (show error messages for empty, duplicate, or invalid input)
+- [x] T031 [US1] Implement empty state UI in OptionList component (friendly message when no options exist, prompt to add first option)
+- [x] T032 [US1] Add form submission handler in OptionList component (handle Enter key press to add option)
+- [x] T033 [US1] Integrate OptionList component into App.tsx (import, render with props, manage options state at app level)
+- [x] T034 [US1] Apply Tailwind vibrant & playful styling to OptionList (bright colors, rounded corners, smooth transitions for add/delete)
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently. Users can manage their dinner list with persistence.
 
