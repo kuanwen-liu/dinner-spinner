@@ -1,7 +1,35 @@
+import { useState } from 'react';
+import type { DinnerOption } from './types';
 import { OptionList } from './components/OptionList';
+import { DinnerWheel } from './components/DinnerWheel';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { STORAGE_KEYS, validateOptionsArray } from './utils/storage';
 import './App.css';
 
 function App() {
+  // Manage options at app level for sharing between components
+  const [options, setOptions, storageError] = useLocalStorage<DinnerOption[]>(
+    STORAGE_KEYS.DINNER_OPTIONS,
+    []
+  );
+
+  // Sanitize options to ensure data integrity
+  const sanitizedOptions = validateOptionsArray(options);
+
+  // Track wheel spinning state to disable OptionList during spin
+  const [isSpinning, setIsSpinning] = useState(false);
+
+  // Handle spin complete
+  const handleSpinComplete = (winner: DinnerOption) => {
+    setIsSpinning(false);
+    console.log('Winner selected:', winner.name);
+  };
+
+  // Handle spin start
+  const handleSpinStart = () => {
+    setIsSpinning(true);
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 to-blue-100 py-8 px-4">
       <div className="max-w-4xl mx-auto">
@@ -16,8 +44,25 @@ function App() {
         </header>
 
         {/* Main Content */}
-        <main>
-          <OptionList />
+        <main className="grid md:grid-cols-2 gap-8">
+          {/* Left column: Dinner options list */}
+          <div>
+            <OptionList
+              options={sanitizedOptions}
+              setOptions={setOptions}
+              storageError={storageError}
+              isSpinning={isSpinning}
+            />
+          </div>
+
+          {/* Right column: Spinning wheel */}
+          <div className="flex items-start">
+            <DinnerWheel
+              options={sanitizedOptions}
+              onSpinStart={handleSpinStart}
+              onSpinComplete={handleSpinComplete}
+            />
+          </div>
         </main>
       </div>
     </div>

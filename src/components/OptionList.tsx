@@ -6,29 +6,24 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import type { DinnerOption } from '../types';
-import { useLocalStorage } from '../hooks/useLocalStorage';
 import {
-  STORAGE_KEYS,
   CONSTRAINTS,
   validateOptionName,
   generateOptionId,
-  validateOptionsArray,
 } from '../utils/storage';
 
 interface OptionListProps {
+  /** Array of dinner options */
+  options: DinnerOption[];
+  /** Function to update options */
+  setOptions: (options: DinnerOption[] | ((prev: DinnerOption[]) => DinnerOption[])) => void;
+  /** Storage error message if any */
+  storageError?: string | null;
   /** Whether the wheel is currently spinning (disables modifications) */
   isSpinning?: boolean;
 }
 
-export function OptionList({ isSpinning = false }: OptionListProps) {
-  // State management - useLocalStorage hook for persistence (T023)
-  const [options, setOptions, storageError] = useLocalStorage<DinnerOption[]>(
-    STORAGE_KEYS.DINNER_OPTIONS,
-    []
-  );
-
-  // Sanitize options on load to handle corrupted data
-  const sanitizedOptions = validateOptionsArray(options);
+export function OptionList({ options, setOptions, storageError, isSpinning = false }: OptionListProps) {
 
   // Input value state
   const [inputValue, setInputValue] = useState('');
@@ -39,7 +34,7 @@ export function OptionList({ isSpinning = false }: OptionListProps) {
     const trimmedName = inputValue.trim();
 
     // Validate the option name
-    const validation = validateOptionName(trimmedName, sanitizedOptions);
+    const validation = validateOptionName(trimmedName, options);
 
     if (!validation.valid) {
       setValidationError(validation.error);
@@ -47,14 +42,13 @@ export function OptionList({ isSpinning = false }: OptionListProps) {
     }
 
     // Check max options limit
-    if (sanitizedOptions.length >= CONSTRAINTS.MAX_OPTIONS) {
+    if (options.length >= CONSTRAINTS.MAX_OPTIONS) {
       setValidationError(`Maximum ${CONSTRAINTS.MAX_OPTIONS} options allowed`);
       return;
     }
 
-    // Generate values for new option (moved outside object to satisfy linter)
+    // Generate values for new option
     const optionId = generateOptionId();
-    // eslint-disable-next-line react-hooks/purity -- Date.now() in event handler is safe
     const timestamp = Date.now();
 
     // Create new option
@@ -65,14 +59,14 @@ export function OptionList({ isSpinning = false }: OptionListProps) {
     };
 
     // Add to list and clear input
-    setOptions([...sanitizedOptions, newOption]);
+    setOptions([...options, newOption]);
     setInputValue('');
     setValidationError(null);
   };
 
   // Delete option handler (T025)
   const handleDeleteOption = (id: string) => {
-    setOptions(sanitizedOptions.filter((option) => option.id !== id));
+    setOptions(options.filter((option) => option.id !== id));
   };
 
   // Form submission handler (T032)
@@ -136,7 +130,7 @@ export function OptionList({ isSpinning = false }: OptionListProps) {
       )}
 
       {/* Empty state UI (T031) */}
-      {sanitizedOptions.length === 0 ? (
+      {options.length === 0 ? (
         <div className="text-center py-12 px-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border-2 border-dashed border-purple-300">
           <svg
             className="w-16 h-16 mx-auto mb-4 text-purple-400"
@@ -162,7 +156,7 @@ export function OptionList({ isSpinning = false }: OptionListProps) {
         <>
           {/* Options list UI (T028, T029) */}
           <div className="space-y-2">
-            {sanitizedOptions.map((option) => (
+            {options.map((option) => (
               <div
                 key={option.id}
                 className="flex items-center justify-between p-4 bg-white border-2 border-gray-200 rounded-lg hover:border-purple-300 hover:shadow-md transition-all group"
@@ -184,7 +178,7 @@ export function OptionList({ isSpinning = false }: OptionListProps) {
 
           {/* Options count */}
           <p className="mt-4 text-center text-sm text-gray-500">
-            {sanitizedOptions.length} / {CONSTRAINTS.MAX_OPTIONS} options
+            {options.length} / {CONSTRAINTS.MAX_OPTIONS} options
           </p>
         </>
       )}

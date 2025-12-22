@@ -98,21 +98,21 @@ description: "Task list for Dinner Spinner Wheel implementation"
 
 ### Implementation for User Story 2
 
-- [ ] T035 [P] [US2] Create DinnerWheel component skeleton in src/components/DinnerWheel.tsx (import React, define props interface, export component)
-- [ ] T036 [US2] Implement useWheelSpin custom hook in src/hooks/useWheelSpin.ts (manage rotation state, isSpinning state, calculate winning slice, return { spin, rotation, isSpinning, selectedOption, reset })
-- [ ] T037 [US2] Implement wheel state management in DinnerWheel component (use useWheelSpin hook, pass options array)
-- [ ] T038 [US2] Implement spin trigger logic in DinnerWheel component (call spin function from hook, disable during animation)
-- [ ] T039 [US2] Create wheel SVG structure in DinnerWheel component (SVG circle divided into equal segments based on options count)
-- [ ] T040 [US2] Implement wheel segment rendering in DinnerWheel component (map options to SVG paths, calculate angles for each slice, apply vibrant colors)
-- [ ] T041 [US2] Implement wheel text labels in DinnerWheel component (render option names on each segment, rotate text to match segment angle)
-- [ ] T042 [US2] Implement rotation animation in DinnerWheel component (apply CSS transform rotate(${rotation}deg), transition-transform duration-[3000ms] with cubic-bezier easing)
-- [ ] T043 [US2] Implement spin button UI in DinnerWheel component (large rounded button, vibrant color, disabled state styling, hover effects)
-- [ ] T044 [US2] Implement pointer/indicator UI in DinnerWheel component (stationary arrow or triangle at top pointing to winning slice)
-- [ ] T045 [US2] Add disabled state handling in DinnerWheel component (disable spin button when isSpinning is true or options.length === 0)
-- [ ] T046 [US2] Implement callback on spin complete in DinnerWheel component (setTimeout for 3000ms, calculate winner, call onSpinComplete prop)
-- [ ] T047 [US2] Integrate DinnerWheel component into App.tsx (import, render below OptionList, pass options and callbacks)
-- [ ] T048 [US2] Disable OptionList modifications during spin in App.tsx (pass isSpinning prop to OptionList, disable add/delete buttons)
-- [ ] T049 [US2] Apply Tailwind vibrant & playful styling to DinnerWheel (bright segment colors, rounded wheel container, smooth rotation transition)
+- [x] T035 [P] [US2] Create DinnerWheel component skeleton in src/components/DinnerWheel.tsx (import React, define props interface, export component)
+- [x] T036 [US2] Implement useWheelSpin custom hook in src/hooks/useWheelSpin.ts (manage rotation state, isSpinning state, calculate winning slice, return { spin, rotation, isSpinning, selectedOption, reset })
+- [x] T037 [US2] Implement wheel state management in DinnerWheel component (use useWheelSpin hook, pass options array)
+- [x] T038 [US2] Implement spin trigger logic in DinnerWheel component (call spin function from hook, disable during animation)
+- [x] T039 [US2] Create wheel SVG structure in DinnerWheel component (SVG circle divided into equal segments based on options count)
+- [x] T040 [US2] Implement wheel segment rendering in DinnerWheel component (map options to SVG paths, calculate angles for each slice, apply vibrant colors)
+- [x] T041 [US2] Implement wheel text labels in DinnerWheel component (render option names on each segment, rotate text to match segment angle)
+- [x] T042 [US2] Implement rotation animation in DinnerWheel component (apply CSS transform rotate(${rotation}deg), transition-transform duration-[3000ms] with cubic-bezier easing)
+- [x] T043 [US2] Implement spin button UI in DinnerWheel component (large rounded button, vibrant color, disabled state styling, hover effects)
+- [x] T044 [US2] Implement pointer/indicator UI in DinnerWheel component (stationary arrow or triangle at top pointing to winning slice)
+- [x] T045 [US2] Add disabled state handling in DinnerWheel component (disable spin button when isSpinning is true or options.length === 0)
+- [x] T046 [US2] Implement callback on spin complete in DinnerWheel component (setTimeout for 3000ms, calculate winner, call onSpinComplete prop)
+- [x] T047 [US2] Integrate DinnerWheel component into App.tsx (import, render below OptionList, pass options and callbacks)
+- [x] T048 [US2] Disable OptionList modifications during spin in App.tsx (pass isSpinning prop to OptionList, disable add/delete buttons)
+- [x] T049 [US2] Apply Tailwind vibrant & playful styling to DinnerWheel (bright segment colors, rounded wheel container, smooth rotation transition)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently. Users can manage options and spin the wheel.
 
