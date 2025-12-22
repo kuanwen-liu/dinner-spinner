@@ -49,15 +49,15 @@ description: "Task list for Dinner Spinner Wheel implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T012 Define DinnerOption interface in src/types/index.ts (id: string, name: string, createdAt: number)
-- [ ] T013 [P] Define WheelState interface in src/types/index.ts (isSpinning: boolean, rotation: number, selectedOption: DinnerOption | null, showResult: boolean)
-- [ ] T014 [P] Define ValidationResult interface in src/types/index.ts (valid: boolean, error: string | null)
-- [ ] T015 Create storage constants in src/utils/storage.ts (STORAGE_KEYS.DINNER_OPTIONS, CONSTRAINTS.MAX_OPTIONS, CONSTRAINTS.MAX_NAME_LENGTH, CONSTRAINTS.SPIN_DURATION_MS)
-- [ ] T016 Implement validateOptionName function in src/utils/storage.ts (check empty, length, duplicates)
-- [ ] T017 [P] Implement validateOptionsArray function in src/utils/storage.ts (sanitize corrupted LocalStorage data)
-- [ ] T018 [P] Implement generateOptionId function in src/utils/storage.ts (use crypto.randomUUID or fallback)
-- [ ] T019 Implement useLocalStorage custom hook in src/hooks/useLocalStorage.ts (handle quota exceeded, security errors, JSON parse errors, return [value, setValue, error])
-- [ ] T020 Implement calculateWinningSlice function in src/utils/wheelCalculations.ts (modulo-based algorithm, normalize rotation, account for pointer position)
+- [x] T012 Define DinnerOption interface in src/types/index.ts (id: string, name: string, createdAt: number)
+- [x] T013 [P] Define WheelState interface in src/types/index.ts (isSpinning: boolean, rotation: number, selectedOption: DinnerOption | null, showResult: boolean)
+- [x] T014 [P] Define ValidationResult interface in src/types/index.ts (valid: boolean, error: string | null)
+- [x] T015 Create storage constants in src/utils/storage.ts (STORAGE_KEYS.DINNER_OPTIONS, CONSTRAINTS.MAX_OPTIONS, CONSTRAINTS.MAX_NAME_LENGTH, CONSTRAINTS.SPIN_DURATION_MS)
+- [x] T016 Implement validateOptionName function in src/utils/storage.ts (check empty, length, duplicates)
+- [x] T017 [P] Implement validateOptionsArray function in src/utils/storage.ts (sanitize corrupted LocalStorage data)
+- [x] T018 [P] Implement generateOptionId function in src/utils/storage.ts (use crypto.randomUUID or fallback)
+- [x] T019 Implement useLocalStorage custom hook in src/hooks/useLocalStorage.ts (handle quota exceeded, security errors, JSON parse errors, return [value, setValue, error])
+- [x] T020 Implement calculateWinningSlice function in src/utils/wheelCalculations.ts (modulo-based algorithm, normalize rotation, account for pointer position)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
