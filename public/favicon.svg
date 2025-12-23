@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EC4899;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="48" fill="url(#grad1)"/>
+
+  <!-- Wheel segments -->
+  <g>
+    <!-- Purple segment -->
+    <path d="M 50 50 L 50 5 A 45 45 0 0 1 81.82 18.18 Z" fill="#A78BFA" opacity="0.9"/>
+
+    <!-- Pink segment -->
+    <path d="M 50 50 L 81.82 18.18 A 45 45 0 0 1 95 50 Z" fill="#F472B6" opacity="0.9"/>
+
+    <!-- Blue segment -->
+    <path d="M 50 50 L 95 50 A 45 45 0 0 1 81.82 81.82 Z" fill="#60A5FA" opacity="0.9"/>
+
+    <!-- Green segment -->
+    <path d="M 50 50 L 81.82 81.82 A 45 45 0 0 1 50 95 Z" fill="#34D399" opacity="0.9"/>
+  </g>
+
+  <!-- Center white circle -->
+  <circle cx="50" cy="50" r="12" fill="white"/>
+
+  <!-- Pointer at top -->
+  <path d="M 50 2 L 45 10 L 55 10 Z" fill="#FCD34D"/>
+</svg>
