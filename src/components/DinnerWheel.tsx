@@ -3,6 +3,7 @@
  * Animated spinning wheel for randomly selecting a dinner option
  */
 
+import { memo } from 'react';
 import type { DinnerOption } from '../types';
 import { useWheelSpin } from '../hooks/useWheelSpin';
 
@@ -29,7 +30,7 @@ const SEGMENT_COLORS = [
   '#84CC16', // Lime
 ];
 
-export function DinnerWheel({ options, onSpinStart, onSpinComplete }: DinnerWheelProps) {
+function DinnerWheelComponent({ options, onSpinStart, onSpinComplete }: DinnerWheelProps) {
   // Wheel state management (T037)
   const { spin, rotation, isSpinning, selectedOption } = useWheelSpin(
     options,
@@ -162,3 +163,6 @@ export function DinnerWheel({ options, onSpinStart, onSpinComplete }: DinnerWhee
     </div>
   );
 }
+
+// Export memoized version for performance optimization (T073)
+export const DinnerWheel = memo(DinnerWheelComponent);

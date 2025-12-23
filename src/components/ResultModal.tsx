@@ -107,8 +107,8 @@ export function ResultModal({
             </h2>
 
             {/* Winning option */}
-            <div className="bg-white bg-opacity-20 rounded-xl p-6 mb-6 backdrop-blur-sm">
-              <p className="text-5xl font-bold text-white break-words">
+            <div className="bg-white rounded-xl p-6 mb-6 shadow-lg">
+              <p className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 break-words">
                 {selectedOption.name}
               </p>
             </div>

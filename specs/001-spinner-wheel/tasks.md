@@ -150,18 +150,18 @@ description: "Task list for Dinner Spinner Wheel implementation"
 
 **Purpose**: Improvements that affect multiple user stories and final refinements
 
-- [ ] T065 [P] Add TypeScript strict mode enforcement (verify all components and hooks have proper types, no any types)
-- [ ] T066 [P] Add accessibility attributes to OptionList (aria-labels for input, buttons, list items, keyboard navigation support)
-- [ ] T067 [P] Add accessibility attributes to DinnerWheel (aria-label for spin button, aria-live for status announcements)
-- [ ] T068 [P] Add accessibility attributes to ResultModal (aria-modal, aria-labelledby, focus trap, ESC key to close)
-- [ ] T069 Implement responsive design for mobile in App.tsx (adjust layout for small screens, stack components vertically)
-- [ ] T070 [P] Add loading states to OptionList (visual feedback when saving to LocalStorage)
-- [ ] T071 [P] Add error boundary component in src/components/ErrorBoundary.tsx (catch React errors, display friendly message)
-- [ ] T072 Wrap App in ErrorBoundary in src/main.tsx (render ErrorBoundary component around App)
-- [ ] T073 [P] Optimize wheel rendering performance (use React.memo for DinnerWheel if re-renders are expensive)
-- [ ] T074 [P] Add prefers-reduced-motion support (detect system preference, use simpler animations or disable confetti)
-- [ ] T075 Run npm run lint and fix all linting errors
-- [ ] T076 Run npm run build and verify TypeScript type checking passes with no errors
+- [x] T065 [P] Add TypeScript strict mode enforcement (verify all components and hooks have proper types, no any types)
+- [x] T066 [P] Add accessibility attributes to OptionList (aria-labels for input, buttons, list items, keyboard navigation support)
+- [x] T067 [P] Add accessibility attributes to DinnerWheel (aria-label for spin button, aria-live for status announcements)
+- [x] T068 [P] Add accessibility attributes to ResultModal (aria-modal, aria-labelledby, focus trap, ESC key to close)
+- [x] T069 Implement responsive design for mobile in App.tsx (adjust layout for small screens, stack components vertically)
+- [x] T070 [P] Add loading states to OptionList (visual feedback when saving to LocalStorage)
+- [x] T071 [P] Add error boundary component in src/components/ErrorBoundary.tsx (catch React errors, display friendly message)
+- [x] T072 Wrap App in ErrorBoundary in src/main.tsx (render ErrorBoundary component around App)
+- [x] T073 [P] Optimize wheel rendering performance (use React.memo for DinnerWheel if re-renders are expensive)
+- [x] T074 [P] Add prefers-reduced-motion support (detect system preference, use simpler animations or disable confetti)
+- [x] T075 Run npm run lint and fix all linting errors
+- [x] T076 Run npm run build and verify TypeScript type checking passes with no errors
 - [ ] T077 Test application in Chrome, Firefox, Safari (verify cross-browser compatibility)
 - [ ] T078 Verify LocalStorage quota handling (test with large option lists, verify error message on quota exceeded)
 - [ ] T079 Verify application works in private/incognito mode (test LocalStorage disabled fallback)

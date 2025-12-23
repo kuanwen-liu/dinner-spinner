@@ -19,6 +19,14 @@ export function ConfettiEffect({ trigger }: ConfettiEffectProps) {
   useEffect(() => {
     if (!trigger) return;
 
+    // Check for prefers-reduced-motion (T074)
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      // Skip confetti animation for users who prefer reduced motion
+      return;
+    }
+
     // Configure confetti parameters (T058)
     const colors = [
       '#8B5CF6', // Purple
